@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masyarakat Multikultural - Alat Peraga Interaktif</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a; /* Slate 900 */
+    }
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    /* Mencegah scrollbar luar */
+    html, body {
+      overflow: hidden;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Mengunci ukuran container sesuai permintaan (916x516) */
+    .mockup-container {
+      width: 916px;
+      height: 516px;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Kustomisasi scrollbar halus di dalam kolom jika diperlukan (opsional/cadangan) */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.5);
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: rgba(99, 102, 241, 0.8);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 flex justify-center items-center h-screen">
+
+  <!-- Container Utama Mockup (Locked exactly to 916x516) -->
+  <div class="mockup-container bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl flex flex-col p-4 justify-between text-slate-100">
+    
+    <!-- HEADER ALAT PERAGA (Tinggi: 54px) -->
+    <header class="flex items-center justify-between border-b border-slate-800 pb-3 h-[54px] overflow-hidden">
+      <div class="flex items-center gap-3">
+        <!-- Logo/Ikon Aksentuasi -->
+        <div class="w-9 h-9 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-display font-extrabold text-base tracking-tight text-white leading-tight">
+            MASYARAKAT MULTIKULTURAL
+          </h1>
+          <p class="text-[10px] text-slate-400 font-medium">
+            Sosiologi Kelas XI SMA &bull; Fase F
+          </p>
+        </div>
+      </div>
+      
+      <!-- Informasi Penyusun / Metadata -->
+      <div class="text-right">
+        <span class="inline-block bg-indigo-900/40 text-indigo-300 border border-indigo-500/20 px-2 py-0.5 rounded text-[9px] font-semibold mb-0.5">
+          ALAT PERAGA INTERAKTIF v1.0
+        </span>
+        <p class="text-[10px] text-slate-400 font-semibold leading-tight">
+          Penyusun: <span class="text-slate-200">Wita Rianti, S.Sos, MM</span>
+        </p>
+        <p class="text-[9px] text-slate-500 leading-none">SMAN 2 Bandar Lampung</p>
+      </div>
+    </header>
+
+    <!-- KONTEN UTAMA (Tinggi sisa: 432px, terbagi 2 Kolom) -->
+    <main class="grid grid-cols-12 gap-4 h-[432px] mt-3">
+      
+      <!-- KOLOM KIRI: MATERI & EVALUASI INTERAKTIF (5 Kolom - Lebar Pas) -->
+      <section class="col-span-5 flex flex-col justify-between bg-slate-950/40 border border-slate-800/60 rounded-xl p-3 h-full overflow-hidden">
+        
+        <!-- Tab Navigation (4 Pilihan Tab) -->
+        <div class="flex border-b border-slate-800 pb-2 gap-1 overflow-x-auto text-[11px] font-semibold">
+          <button id="tab-tujuan-btn" onclick="switchTab('tujuan')" class="px-2.5 py-1 rounded-md transition duration-200 bg-indigo-600 text-white shadow-md">
+            Tujuan
+          </button>
+          <button id="tab-teori-btn" onclick="switchTab('teori')" class="px-2.5 py-1 rounded-md transition duration-200 text-slate-400 hover:text-slate-100 hover:bg-slate-800">
+            Teori
+          </button>
+          <button id="tab-prosedur-btn" onclick="switchTab('prosedur')" class="px-2.5 py-1 rounded-md transition duration-200 text-slate-400 hover:text-slate-100 hover:bg-slate-800">
+            Prosedur
+          </button>
+          <button id="tab-evaluasi-btn" onclick="switchTab('evaluasi')" class="px-2.5 py-1 rounded-md transition duration-200 text-slate-400 hover:text-slate-100 hover:bg-slate-800">
+            Evaluasi
+          </button>
+        </div>
+
+        <!-- Tab Contents Area (Tinggi dikunci agar pas, tanpa scroll vertikal luar) -->
+        <div class="flex-grow my-2.5 text-xs text-slate-300 overflow-hidden relative">
+          
+          <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+          <div id="tab-tujuan" class="tab-content flex flex-col justify-between h-full">
+            <div>
+              <h2 class="font-display font-bold text-slate-100 text-sm mb-2 flex items-center gap-1.5 text-indigo-400">
+                <span>🎯</span> Tujuan Pembelajaran (Fase F)
+              </h2>
+              <p class="leading-relaxed text-slate-300 text-[11px] mb-3">
+                Melalui alat peraga interaktif berbasis 3D ini, peserta didik diharapkan mampu:
+              </p>
+              <ul class="space-y-2 text-[11px]">
+                <li class="flex items-start gap-2 bg-slate-900/60 p-2 rounded border border-slate-800/40">
+                  <span class="text-teal-400 font-bold mt-0.5">01</span>
+                  <span>Menganalisis karakteristik masyarakat multikultural secara kritis di lingkungan sekitar.</span>
+                </li>
+                <li class="flex items-start gap-2 bg-slate-900/60 p-2 rounded border border-slate-800/40">
+                  <span class="text-teal-400 font-bold mt-0.5">02</span>
+                  <span>Mengidentifikasi bentuk keberagaman (suku, agama, ras, dan golongan) melalui observasi model 3D.</span>
+                </li>
+                <li class="flex items-start gap-2 bg-slate-900/60 p-2 rounded border border-slate-800/40">
+                  <span class="text-teal-400 font-bold mt-0.5">03</span>
+                  <span>Menumbuhkan sikap toleransi, inklusi, dan penghargaan terhadap pluralitas kebudayaan bangsa.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="bg-indigo-950/40 border border-indigo-900/30 p-2 rounded text-[10px] text-indigo-300">
+              💡 <strong>Tips Guru:</strong> Gunakan tab <strong>Prosedur</strong> untuk panduan eksplorasi model 3D Assemblr di sebelah kanan.
+            </div>
+          </div>
+
+          <!-- TAB 2: TEORI RINGKAS -->
+          <div id="tab-teori" class="tab-content hidden flex flex-col justify-between h-full">
+            <div class="space-y-2.5 overflow-y-auto max-h-[290px] pr-1 custom-scrollbar">
+              <h2 class="font-display font-bold text-slate-100 text-sm mb-1 text-indigo-400 flex items-center gap-1.5">
+                <span>📚</span> Konsep Inti Multikulturalisme
+              </h2>
+              
+              <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800/60">
+                <p class="font-semibold text-slate-200 text-[11px] mb-1">Masyarakat Multikultural</p>
+                <p class="text-[10px] text-slate-400 leading-relaxed">
+                  Masyarakat yang terdiri atas beragam kelompok kebudayaan dengan kesetaraan derajat, hak, dan posisi yang diakui secara sosial dan politik.
+                </p>
+              </div>
+
+              <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800/60">
+                <p class="font-semibold text-slate-200 text-[11px] mb-1">Pluralitas vs. Multikulturalisme</p>
+                <p class="text-[10px] text-slate-400 leading-relaxed">
+                  Jika <strong>Pluralitas</strong> hanya sekadar keberagaman demografis, maka <strong>Multikulturalisme</strong> menekankan pada kesederajatan dan integrasi aktif yang harmonis tanpa dominasi kelompok mayoritas.
+                </p>
+              </div>
+
+              <div class="bg-slate-900/80 p-2.5 rounded border border-slate-800/60">
+                <p class="font-semibold text-slate-200 text-[11px] mb-1">Faktor Pembentuk di Indonesia</p>
+                <p class="text-[10px] text-slate-400 leading-relaxed">
+                  Isolasi geografis kepulauan, letak strategis perdagangan internasional, serta variasi kondisi iklim dan struktur tanah daerah.
+                </p>
+              </div>
+            </div>
+            <div class="text-[9px] text-slate-500 italic mt-1 text-right">Sumber: Buku Sosiologi SMA Kelas XI Kurikulum Merdeka</div>
+          </div>
+
+          <!-- TAB 3: PROSEDUR SIMULASI -->
+          <div id="tab-prosedur" class="tab-content hidden flex flex-col justify-between h-full">
+            <div>
+              <h2 class="font-display font-bold text-slate-100 text-sm mb-2 text-indigo-400 flex items-center gap-1.5">
+                <span>⚙️</span> Panduan Eksplorasi 3D/AR
+              </h2>
+              <p class="text-[11px] leading-relaxed text-slate-300 mb-3">
+                Ikuti langkah berikut untuk mengamati replika keberagaman sosial-budaya Indonesia pada panel Assemblr:
+              </p>
+              <ol class="space-y-2 text-[11px]">
+                <li class="flex items-start gap-2 bg-slate-900/40 p-2 rounded">
+                  <span class="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center font-bold text-slate-300 text-[10px] shrink-0">1</span>
+                  <span>Gunakan <strong>Mouse / Trackpad</strong> Anda (Klik kiri tahan & seret untuk memutar kamera 360°, Scroll untuk Zoom In/Out).</span>
+                </li>
+                <li class="flex items-start gap-2 bg-slate-900/40 p-2 rounded">
+                  <span class="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center font-bold text-slate-300 text-[10px] shrink-0">2</span>
+                  <span>Temukan elemen-elemen kebudayaan seperti rumah ibadah, pakaian adat, dan bendera kesatuan di dalam model 3D.</span>
+                </li>
+                <li class="flex items-start gap-2 bg-slate-900/40 p-2 rounded">
+                  <span class="w-5 h-5 rounded-full bg-slate-800 flex items-center justify-center font-bold text-slate-300 text-[10px] shrink-0">3</span>
+                  <span>Catat bagaimana simbol-simbol tersebut diletakkan secara berdampingan sebagai representasi toleransi nasional.</span>
+                </li>
+              </ol>
+            </div>
+            <div class="bg-teal-950/30 border border-teal-900/30 p-2 rounded text-[10px] text-teal-400 flex items-center gap-2">
+              <span>💡</span>
+              <span>Model dapat diproyeksikan langsung ke dunia nyata (AR) dengan menekan ikon AR di sudut kanan bawah iframe.</span>
+            </div>
+          </div>
+
+          <!-- TAB 4: EVALUASI INTERAKTIF (PILIHAN GANDA OPSI 5) -->
+          <div id="tab-evaluasi" class="tab-content hidden flex flex-col justify-between h-full">
+            <!-- Container Soal -->
+            <div id="quiz-question-container" class="space-y-2">
+              <div class="flex justify-between items-center text-[10px] font-bold text-slate-400">
+                <span id="quiz-progress">PERTANYAAN 1 DARI 3</span>
+                <span id="quiz-score" class="text-teal-400">SKOR: 0</span>
+              </div>
+              
+              <h3 id="question-text" class="text-[11px] font-semibold text-slate-100 leading-snug min-h-[38px]">
+                <!-- Teks pertanyaan dinamis -->
+              </h3>
+
+              <!-- Opsi Jawaban (A-E) -->
+              <div class="space-y-1.5" id="options-container">
+                <!-- Opsi dinamis -->
+              </div>
+            </div>
+
+            <!-- Area Hasil / Umpan Balik Kustom (No alerts!) -->
+            <div id="feedback-banner" class="hidden p-2 rounded-lg text-[11px] flex justify-between items-center mt-2">
+              <span id="feedback-text" class="font-medium"></span>
+              <button onclick="handleNextQuestion()" id="next-btn" class="bg-indigo-600 hover:bg-indigo-500 px-3 py-1 rounded text-white font-semibold transition text-[10px]">
+                Berikutnya &rarr;
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer Tab Kiri: Navigasi Cepat Evaluasi Kembali / Reset -->
+        <div class="border-t border-slate-800 pt-2 flex justify-between items-center text-[9px] text-slate-500">
+          <span>Kombinasi Sosiologi & Media Imersif 3D</span>
+          <button onclick="resetQuiz()" class="text-indigo-400 hover:text-indigo-300 font-semibold uppercase tracking-wider text-[8px] transition">
+            Mulai Ulang Kuis
+          </button>
+        </div>
+
+      </section>
+
+      <!-- KOLOM KANAN: SEMATAN SIMULASI 3D/AR ASSEMBLR (7 Kolom - Luas Maksimal) -->
+      <section class="col-span-7 flex flex-col justify-between h-full relative">
+        <!-- Bingkai Simulasi Premium -->
+        <div class="relative w-full h-[395px] rounded-xl border border-slate-800 bg-slate-950/80 shadow-inner overflow-hidden flex items-center justify-center group">
+          
+          <!-- Iframe Sematan Assemblr (Sesuai Permintaan) -->
+          <iframe 
+            src="https://viewer.assemblrworld.com/Embed/-maAVLjgw8p4HZy8vGuT" 
+            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+            allowfullscreen 
+            class="w-full h-full border-0 rounded-xl relative z-10">
+          </iframe>
+
+          <!-- Overlay Petunjuk Sentuhan Hover Sementara (Hilang saat pointer di atas frame) -->
+          <div class="absolute bottom-3 left-3 z-20 pointer-events-none bg-slate-900/90 backdrop-blur-sm px-2.5 py-1.5 rounded-lg border border-slate-700/50 flex items-center gap-2 transition duration-300 group-hover:opacity-0">
+            <span class="flex h-2 w-2 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-teal-500"></span>
+            </span>
+            <p class="text-[9px] text-slate-300 font-medium">Interaksi 3D Aktif: Geser & Putar Objek</p>
+          </div>
+        </div>
+
+        <!-- Keterangan & Atribusi Model -->
+        <div class="flex items-center justify-between px-1 h-[25px] text-[10px] text-slate-400">
+          <div class="flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Simulasi Media: <strong>Unity-diversity Unity Model</strong></span>
+          </div>
+          <span class="text-[9px] text-slate-500 italic">Powered by Assemblr World Studio</span>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SCRIPT LOGIKA SIMULASI & INTERAKSI MOCKUP -->
+  <script>
+    // Data Soal Evaluasi Sosiologi Kelas XI (5 Opsi)
+    const quizData = [
+      {
+        question: "1. Apa karakteristik utama yang membedakan masyarakat multikultural dari sekadar masyarakat yang plural/majemuk?",
+        options: [
+          { key: "A", text: "Terjadinya asimilasi paksa di seluruh lini budaya" },
+          { key: "B", text: "Adanya dominasi ekonomi oleh kelompok etnis minoritas" },
+          { key: "C", text: "Adanya pengakuan kesetaraan, toleransi, dan integrasi aktif atas perbedaan" },
+          { key: "D", text: "Terbentuknya konsensus nasional tanpa keterlibatan masyarakat adat" },
+          { key: "E", text: "Sering terjadinya konflik terbuka yang diredam kekuatan militer" }
+        ],
+        correct: "C",
+        explanation: "Benar! Multikulturalisme menekankan kesederajatan (equality) dan pengakuan eksistensi kebudayaan lain secara harmonis."
+      },
+      {
+        question: "2. Secara geografis, pembentukan struktur masyarakat multikultural di Indonesia sangat dipengaruhi oleh...",
+        options: [
+          { key: "A", text: "Letak kepulauan yang mengisolasi interaksi fisik antarsuku sejak dulu" },
+          { key: "B", text: "Sistem pemerintahan terpusat peninggalan kolonial" },
+          { key: "C", text: "Kebijakan transmigrasi massal era Orde Baru" },
+          { key: "D", text: "Kesamaan mata pencaharian sebagai negara agraria" },
+          { key: "E", text: "Letak silang perdagangan internasional yang mempertemukan berbagai budaya global" }
+        ],
+        correct: "E",
+        explanation: "Benar! Posisi strategis di jalur perdagangan dunia mengundang proses akulturasi dan melahirkan keberagaman agama serta ras."
+      },
+      {
+        question: "3. Manakah sikap sosial berikut ini yang paling kondusif untuk memelihara integrasi dalam masyarakat multikultural?",
+        options: [
+          { key: "A", text: "Primordialisme ekstrem terhadap kebudayaan asal" },
+          { key: "B", text: "Sikap inklusif, toleransi aktif, dan empati lintas budaya" },
+          { key: "C", text: "Chauvinisme nasional yang merendahkan bangsa lain" },
+          { key: "D", text: "Etnosentrisme dalam proses pergaulan sehari-hari" },
+          { key: "E", text: "Asimilasi kebudayaan minoritas ke dalam kultur mayoritas" }
+        ],
+        correct: "B",
+        explanation: "Benar! Sikap inklusif dan empati sosial memungkinkan kelompok yang berbeda dapat hidup berdampingan secara damai tanpa paksaan."
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let answerSelected = false;
+
+    // Inisialisasi Kuis Saat Pertama Kali Dibuka
+    window.onload = function() {
+      loadQuestion();
+    };
+
+    // Fungsi Navigasi Tab
+    function switchTab(tabName) {
+      // Sembunyikan semua konten tab
+      document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.add('hidden');
+      });
+
+      // Reset semua status aktif tombol navigasi
+      const buttons = {
+        'tujuan': 'tab-tujuan-btn',
+        'teori': 'tab-teori-btn',
+        'prosedur': 'tab-prosedur-btn',
+        'evaluasi': 'tab-evaluasi-btn'
+      };
+
+      Object.keys(buttons).forEach(key => {
+        const btn = document.getElementById(buttons[key]);
+        btn.className = "px-2.5 py-1 rounded-md transition duration-200 text-slate-400 hover:text-slate-100 hover:bg-slate-800";
+      });
+
+      // Tampilkan tab yang dipilih
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      
+      // Berikan warna aktif pada tombol tab yang dipilih
+      const activeBtn = document.getElementById(buttons[tabName]);
+      activeBtn.className = "px-2.5 py-1 rounded-md transition duration-200 bg-indigo-600 text-white shadow-md font-semibold";
+
+      if (tabName === 'evaluasi') {
+        loadQuestion();
+      }
+    }
+
+    // Fungsi Pengisian Pertanyaan Kuis
+    function loadQuestion() {
+      answerSelected = false;
+      document.getElementById('feedback-banner').classList.add('hidden');
+
+      const data = quizData[currentQuestionIndex];
+      document.getElementById('quiz-progress').innerText = `PERTANYAAN ${currentQuestionIndex + 1} DARI ${quizData.length}`;
+      document.getElementById('quiz-score').innerText = `SKOR: ${score}`;
+      document.getElementById('question-text').innerText = data.question;
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      data.options.forEach(opt => {
+        const button = document.createElement('button');
+        button.className = "w-full text-left bg-slate-900 hover:bg-slate-850 border border-slate-800 hover:border-slate-700 p-2 rounded-lg flex items-center gap-2.5 transition duration-150 text-[10px] text-slate-300";
+        button.setAttribute('onclick', `checkAnswer('${opt.key}')`);
+        button.id = `opt-${opt.key}`;
+        button.innerHTML = `
+          <span class="w-5 h-5 rounded-md bg-slate-800 border border-slate-700 flex items-center justify-center font-bold text-slate-400 select-none">${opt.key}</span>
+          <span class="leading-snug">${opt.text}</span>
+        `;
+        container.appendChild(button);
+      });
+    }
+
+    // Fungsi Pengecekan Jawaban
+    function checkAnswer(selectedKey) {
+      if (answerSelected) return; // Mencegah klik ganda setelah terjawab
+      answerSelected = true;
+
+      const currentQuiz = quizData[currentQuestionIndex];
+      const feedbackBanner = document.getElementById('feedback-banner');
+      const feedbackText = document.getElementById('feedback-text');
+      
+      // Nonaktifkan semua pilihan jawaban agar tidak bisa diklik lagi
+      currentQuiz.options.forEach(opt => {
+        const optButton = document.getElementById(`opt-${opt.key}`);
+        optButton.removeAttribute('onclick');
+        optButton.classList.remove('hover:bg-slate-850', 'hover:border-slate-700');
+        
+        // Tandai jawaban yang benar dengan outline hijau
+        if (opt.key === currentQuiz.correct) {
+          optButton.classList.add('border-emerald-500/50', 'bg-emerald-950/20');
+          const prefix = optButton.querySelector('span');
+          prefix.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
+        }
+      });
+
+      // Analisis pilihan user
+      if (selectedKey === currentQuiz.correct) {
+        score += 10;
+        document.getElementById('quiz-score').innerText = `SKOR: ${score}`;
+        
+        // Tampilkan Banner Sukses
+        feedbackBanner.className = "flex justify-between items-center mt-2 p-2 rounded-lg text-[10px] bg-emerald-950/50 border border-emerald-850 text-emerald-300 animate-fadeIn";
+        feedbackText.innerHTML = `⭐ <strong>Tepat sekali!</strong> ${currentQuiz.explanation}`;
+      } else {
+        // Tandai pilihan salah dengan outline merah
+        const selectedButton = document.getElementById(`opt-${selectedKey}`);
+        selectedButton.classList.add('border-rose-500/50', 'bg-rose-950/20');
+        const prefix = selectedButton.querySelector('span');
+        prefix.classList.add('bg-rose-600', 'text-white', 'border-rose-500');
+
+        // Tampilkan Banner Gagal
+        feedbackBanner.className = "flex justify-between items-center mt-2 p-2 rounded-lg text-[10px] bg-rose-950/50 border border-rose-850 text-rose-300 animate-fadeIn";
+        feedbackText.innerHTML = `❌ <strong>Kurang Tepat.</strong> Jawaban yang benar adalah <strong>${currentQuiz.correct}</strong>.`;
+      }
+
+      // Atur teks tombol berikutnya jika ini adalah soal terakhir
+      const nextBtn = document.getElementById('next-btn');
+      if (currentQuestionIndex === quizData.length - 1) {
+        nextBtn.innerHTML = "Selesai &rarr;";
+      } else {
+        nextBtn.innerHTML = "Berikutnya &rarr;";
+      }
+
+      feedbackBanner.classList.remove('hidden');
+    }
+
+    // Fungsi Melanjutkan Soal
+    function handleNextQuestion() {
+      if (currentQuestionIndex < quizData.length - 1) {
+        currentQuestionIndex++;
+        loadQuestion();
+      } else {
+        // Menampilkan Hasil Akhir Evaluasi
+        const container = document.getElementById('quiz-question-container');
+        document.getElementById('feedback-banner').classList.add('hidden');
+        
+        const totalMaxScore = quizData.length * 10;
+        const persentase = (score / totalMaxScore) * 100;
+
+        let predikat = "";
+        let emoji = "";
+        if (persentase === 100) { parent = "Sempurna!"; predikat = "Sangat Memuaskan"; emoji = "🏆"; }
+        else if (persentase >= 70) { predikat = "Lulus (Sangat Baik)"; emoji = "🌟"; }
+        else { predikat = "Perlu Belajar Lagi"; emoji = "📖"; }
+
+        container.innerHTML = `
+          <div class="text-center py-6 space-y-3">
+            <span class="text-4xl block">${emoji}</span>
+            <h4 class="font-display font-bold text-slate-100 text-sm">Evaluasi Selesai!</h4>
+            <div class="inline-block bg-slate-900 border border-slate-800 rounded-xl px-4 py-3">
+              <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Skor Akhir Anda</p>
+              <h2 class="text-2xl font-black text-indigo-400">${score} <span class="text-slate-500 text-xs">/ ${totalMaxScore}</span></h2>
+            </div>
+            <p class="text-[11px] text-slate-300">Predikat: <strong class="text-teal-400">${predikat}</strong></p>
+            <p class="text-[10px] text-slate-500 px-4 leading-normal">Evaluasi ini merefleksikan pemahaman Anda terhadap elemen fisik dan sosial model simulasi 3D.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Fungsi Mulai Ulang Kuis
+    function resetQuiz() {
+      currentQuestionIndex = 0;
+      score = 0;
+      
+      // Kembalikan struktur awal kuis di HTML
+      const container = document.getElementById('tab-evaluasi');
+      container.innerHTML = `
+        <!-- Container Soal -->
+        <div id="quiz-question-container" class="space-y-2">
+          <div class="flex justify-between items-center text-[10px] font-bold text-slate-400">
+            <span id="quiz-progress">PERTANYAAN 1 DARI 3</span>
+            <span id="quiz-score" class="text-teal-400">SKOR: 0</span>
+          </div>
+          <h3 id="question-text" class="text-[11px] font-semibold text-slate-100 leading-snug min-h-[38px]"></h3>
+          <!-- Opsi Jawaban (A-E) -->
+          <div class="space-y-1.5" id="options-container"></div>
+        </div>
+
+        <!-- Area Hasil / Umpan Balik Kustom -->
+        <div id="feedback-banner" class="hidden p-2 rounded-lg text-[11px] flex justify-between items-center mt-2">
+          <span id="feedback-text" class="font-medium"></span>
+          <button onclick="handleNextQuestion()" id="next-btn" class="bg-indigo-600 hover:bg-indigo-500 px-3 py-1 rounded text-white font-semibold transition text-[10px]">
+            Berikutnya &rarr;
+          </button>
+        </div>
+      `;
+      
+      switchTab('evaluasi');
+    }
+  </script>
+</body>
+</html>
